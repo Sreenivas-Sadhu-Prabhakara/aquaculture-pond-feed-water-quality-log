@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Aquaculture pond feed, water-quality and medicine withdrawal log · Open MSME</title>
+<meta name="description" content="Free offline phone app for shrimp and fish pond farmers: log feed, dissolved oxygen, pH, salinity, ammonia, water exchange, inputs and medicines per pond per crop, get warned when a planned harvest falls inside a withdrawal period, and share an input-and-residue history.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Aquaculture pond feed, water-quality and medicine withdrawal log">
+<meta property="og:description" content="Per pond, per crop: feed, water readings, inputs and every medicine with its withdrawal clock. Offline, on the phone, no account.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">pond log</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Agriculture &amp; aquaculture · India + Philippines</div>
+      <h1>Pond feed, water-quality and medicine withdrawal log</h1>
+      <p class="lede">Feed, dissolved oxygen, pH, salinity and ammonia, water exchange, lime and probiotics, and every antibiotic with its withdrawal clock &mdash; logged on the bund, per pond and per crop, in place of scraps of paper. Before harvest it tells you if the date you have planned falls inside a withdrawal period.</p>
+      <div class="who">
+        <span class="pill">Small shrimp and fish pond farmers and lease operators</span>
+        <span class="pill reg">Offline, on the phone</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>It keeps one log per crop in each pond. Every day you can add <strong>feed</strong> (kg), a <strong>water reading</strong> (time of day, dissolved oxygen in mg/L, pH, salinity in ppt, total ammonia-nitrogen in mg/L), a <strong>water exchange</strong> (% of the pond), any <strong>other input</strong> (lime, minerals, probiotics) and any <strong>medicine or antibiotic</strong>: product, active ingredient, dose, first and last dose day, and the withdrawal period from the label or your vet.</p>
+        <p>Each medicine course gets a <strong>withdrawal clock</strong>. Set a planned harvest date and the crop screen tells you, in plain words, whether that date falls inside any course's withdrawal period, which one, and the first day that is clear.</p>
+        <p>For the processor or an inspector it builds a <strong>per-pond input-and-residue history</strong>: every crop, every medicine and input, a feed and water summary and the full list of entries, as text or CSV, handed to your phone's share sheet.</p>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>Small shrimp and fish pond farmers and lease operators &mdash; for example coastal shrimp ponds in Andhra Pradesh and Odisha, and BFAR-registered ponds in the Philippines &mdash; who keep these records on paper today and need a medicine record that is complete and dated when an export lot is checked.</p>
+
+        <h2>How it counts the withdrawal clock</h2>
+        <p>The clock runs from the <strong>last</strong> dose day of each course, not the first. The dose day itself does not count: a withdrawal period of N days ends after N full days, and the first clear day is <strong>last dose + N + 1</strong>. That is one day stricter than counting from the hour of the dose, on purpose. If you do not know the withdrawal period you can say so, and then the app says it <em>cannot</em> clear the crop &mdash; it never treats an unknown period as zero.</p>
+
+        <h2>Worked example (made up)</h2>
+        <p>All names and numbers here are invented to show the arithmetic. The 7-day withdrawal period is <strong>not</strong> taken from any real product label.</p>
+        <ol class="steps">
+          <li>Pond A, crop of <em>P. vannamei</em>, stocked 5 January 2027.</li>
+          <li>An antibiotic course is given from 6 to 8 February. The label (in this example) says 7 days&rsquo; withdrawal.</li>
+          <li>Last dose 8 February. The 7 full days are 9&ndash;15 February. First clear day: 8 + 7 + 1 = <strong>16 February</strong>.</li>
+          <li>The farmer plans harvest for 15 February. The crop screen shows <strong>&ldquo;DO NOT HARVEST on 2027-02-15: inside a withdrawal period&rdquo;</strong> and names the course and its clear-from day.</li>
+          <li>Moving the plan to 16 February changes it to &ldquo;after every recorded withdrawal period&rdquo; &mdash; with the reminder that this is not a residue test.</li>
+          <li>12.5 kg of feed was typed where 10 kg was given. &ldquo;Correct this entry&rdquo; adds a new 10 kg entry with the reason; the 12.5 kg line stays in the log marked <em>replaced</em>, and the feed total uses 10 kg.</li>
+        </ol>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. The repository holds the app code only; add the phone platforms you want once, then run on a connected phone or emulator:</p>
+<pre tabindex="0"><code>git clone https://github.com/sreenivas-sadhu-prabhakara/aquaculture-pond-feed-water-quality-log.git
+cd aquaculture-pond-feed-water-quality-log
+
+flutter create --platforms=android,ios .   # once
+flutter pub get
+flutter run
+
+flutter test       # withdrawal clock, replay, validation, export, every screen
+flutter analyze</code></pre>
+
+        <h2>What it stores</h2>
+        <p>One JSON document in the app's own storage on the phone. No account, no server, no sync, no analytics, and no network calls. Anyone who can unlock the phone and open the app can read the log. If the stored log is ever damaged, the app refuses to open it as empty, writes nothing over it, and offers to copy it out.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat"><h3>Per pond, per crop</h3><p>Ponds hold crops; every entry belongs to one crop. &ldquo;Pond 1&rdquo; and &ldquo;pond-1&rdquo; are refused as two ponds.</p></div>
+        <div class="feat"><h3>Withdrawal clocks</h3><p>One per medicine course, from the last dose day, with the days still to go and the first clear day.</p></div>
+        <div class="feat"><h3>Harvest warning</h3><p>A planned harvest inside a withdrawal period, a missing withdrawal period, or a substance on your banned list blocks a clear verdict.</p></div>
+        <div class="feat"><h3>Append-only</h3><p>No edit, no delete. A correction or strike-out is a new entry with a reason; the original stays, marked. Totals are worked out from the entries.</p></div>
+        <div class="feat"><h3>Your banned list</h3><p>Shipped empty. You type in the official list you were given; matches are stored inside each medicine entry, so editing the list later cannot clean up a past use.</p></div>
+        <div class="feat"><h3>History to share</h3><p>Text and CSV per pond, every entry included. Sent through your own share sheet &mdash; the app sends nothing.</p></div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It holds <strong>no drug data</strong>: no withdrawal periods, no residue limits (MRLs) and no banned list of its own. Every withdrawal period is what you typed from the label or your vet, and the banned list is the one you typed in. In India, see the Coastal Aquaculture Authority's list of banned antibiotics and pharmacologically active substances and any orders your processor follows; in the Philippines, the BFAR, BAI and DOH orders that apply to you.</p>
+        <p>It is <strong>not a residue test</strong>. &ldquo;No medicine recorded&rdquo; means nothing was written in this log, not that the crop is residue-free, and a clear harvest check does not show that a lot meets any MRL.</p>
+        <p>The history export is <strong>this app's own working layout</strong>, not a form prescribed by the Coastal Aquaculture Authority, BFAR, a processor or a buyer. Check what they ask for before handing it over. The app does not register ponds or check registration numbers.</p>
+        <p>Entries are append-only in the app but the log is <strong>not tamper-evident</strong>: there is no cryptographic seal on it. There is <strong>no backup and no sync</strong> &mdash; the log is on one phone; share each pond's history now and then as your copy. Water readings are logged, not judged: the app does not tell you whether a DO or ammonia value is safe for your species.</p>
+        <p>Related Open MSME tools in the same sector, such as the spray diary and MRL compliance log and the cold-room temperature log, are listed on the <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME hub</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
