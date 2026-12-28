@@ -31,6 +31,8 @@ MSME-639). Explainer site: [docs/index.html](docs/index.html).
   - **DO NOT HARVEST** when the date is inside a withdrawal period.
   - **Cannot check** when a withdrawal period was not entered.
   - **Banned substance recorded** when a medicine matches the farmer's banned list.
+  - **Check first** when a medicine is spelt within two letters of a banned-list name
+    ("chloramfenicol"). It is never shown as clear until the spelling is corrected.
   - **After every recorded withdrawal period** otherwise. This verdict always carries the
     sentence that it is not a residue test.
   
@@ -45,8 +47,9 @@ MSME-639). Explainer site: [docs/index.html](docs/index.html).
     moment of saving) are separate fields.
 - **Banned list, owned by the farmer.** It ships empty. Names are matched ignoring case and
   punctuation, inside salt names, with near-miss spellings shown. Matches are stored inside
-  each medicine entry when it is saved, so removing a name from the list later cannot make a
-  past use read clean. When the list is empty, every check says "nothing was checked".
+  each medicine entry when it is saved, and a correction of that entry keeps them while it
+  still names the substance, so removing a name from the list later cannot make a past use
+  read clean. When the list is empty, every check says "nothing was checked".
 - **Export.** For each pond, a text history and a CSV of every entry, corrected and
   struck-out ones included. Both go to the phone's share sheet, or to the clipboard if there
   is no share sheet.
@@ -66,9 +69,9 @@ no residue limit and no banned list. Every one of these is a value the farmer en
 
 | Rule | What the app does with it | Source (date seen) |
 | --- | --- | --- |
-| Coastal Aquaculture Authority Act, 2005 (Act 24 of 2005), s.13 "Registration for coastal aquaculture"; amended by the Coastal Aquaculture Authority (Amendment) Act, 2023 (Act 27 of 2023) | Stores the farm's registration number as entered and prints it on the export. It does **not** register ponds or check the number. | [FAOLEX text of the 2005 Act](https://faolex.fao.org/docs/pdf/IND066493.pdf), [PRS: 2023 Amendment Act](https://prsindia.org/billtrack/the-coastal-aquaculture-authority-amendment-bill-2023) (28 Dec 2026) |
+| Coastal Aquaculture Authority Act, 2005 (Act 24 of 2005), s.13 "Registration for coastal aquaculture"; amended by the Coastal Aquaculture Authority (Amendment) Act, 2023 (Act 27 of 2023, in force 12 Sep 2023 by S.O. 3977(E)) | Stores the farm's registration number as entered and prints it on the export. It does **not** register ponds or check the number. | [FAOLEX text of the 2005 Act](https://faolex.fao.org/docs/pdf/IND066493.pdf), [PRS: 2023 Amendment Act](https://prsindia.org/billtrack/the-coastal-aquaculture-authority-amendment-bill-2023) (28 Dec 2026); [CAA: commencement S.O. 3977(E)](https://www.caa.gov.in/uploaded/doc/Act%20enforcement-S.O.3977(E).pdf) (review, 29 Dec 2026) |
 | CAA list of antibiotics and pharmacologically active substances banned in shrimp culture (the CAA FAQ says 20 substances, starting with chloramphenicol) | The banned list is **user-entered**. The app ships it empty and does not seed it from memory. Settings tells the farmer to type in the official list. | [CAA FAQ](https://caa.gov.in/faq.html), [CAA standards page](https://caa.gov.in/standards_of_caa.html) (28 Dec 2026; the CAA list document did not open from this machine and **was not read**) |
-| Philippines: chloramphenicol banned in food animals (DOH Administrative Order No. 91, s. 1990); BAI AO 13, s. 2008 on prohibited veterinary drugs including nitrofurans; BFAR Administrative Circular 256, s. 2015 on malachite green and gentian violet | These are named in Settings and the docs only as places to look. The farmer types the substances in. **Not verified by this build**: they came from search summaries, and the order texts were not opened. | [jur.ph summary](https://jur.ph/law/summary/ban-on-chloramphenicol-in-food-animals), [BFAR administrative orders](https://www.bfar.da.gov.ph/laws-regulations-issuances/administrative-orders/) (28 Dec 2026) |
+| Philippines: DOH Administrative Order No. 91 (30 Apr 1990), ban on chloramphenicol in food-producing animals; Administrative Order No. 13 (16 Apr 2008, listed as BAI AO 13), monitoring of banned veterinary drugs in livestock, poultry and aquaculture feeds, which names nitrofurans among the banned drugs; BFAR Administrative Circular No. 256, s. 2015 (12 Feb 2015), ban on malachite green and gentian violet in aquaculture | These are named in Settings and the docs only as places to look, without numbers. The farmer types the substances in. The orders' existence, dates and subjects were checked against the Supreme Court e-library and FAOLEX listings; their full current text, and any later amendment, was **not** read. | [DOH AO 91 (SC e-library)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/41754), [AO 13 s. 2008 (SC e-library)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/54384), [BFAR AC 256 (FAOLEX)](https://faolex.fao.org/docs/pdf/phi186446.pdf) (review, 29 Dec 2026) |
 | Withdrawal period of a veterinary product | Comes from the product label or the vet, typed in days per course. It is never defaulted, and "not known" blocks a clear verdict. The counting convention (last dose + N + 1) is **this app's own conservative choice**, not a quoted regulation. | n/a |
 | Residue limits (MRLs) for export | Not implemented. The app says, in every clear verdict, that it is not a residue test. | n/a |
 

@@ -1,5 +1,7 @@
 import 'package:aquaculture_pond_log/domain/harvest_check.dart';
 import 'package:aquaculture_pond_log/domain/model.dart';
+import 'package:aquaculture_pond_log/ui/common.dart';
+import 'package:aquaculture_pond_log/ui/theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const crop = Crop(
@@ -208,6 +210,16 @@ void main() {
       expect(h.findings, contains(Finding.bannedListEmpty));
       expect(h.findings, isNot(contains(Finding.bannedRecorded)));
       expect(h.details().join(' '), contains('nothing was checked'));
+    });
+
+    test('a near-miss of a banned name never reads as clear', () {
+      final h = check([
+        med('a', name: 'Chloramfenicol 20', ingredient: 'chloramfenicol'),
+      ], harvest: '2027-06-01');
+      expect(h.findings, contains(Finding.bannedLookAlike));
+      expect(h.headline, startsWith('Check first'));
+      expect(h.headline, isNot(contains('after every recorded')));
+      expect(toneOf(h), Tone.warn);
     });
   });
 }

@@ -1,5 +1,6 @@
 import 'package:aquaculture_pond_log/data/pond_repository.dart';
 import 'package:aquaculture_pond_log/data/pond_store.dart';
+import 'package:aquaculture_pond_log/domain/harvest_check.dart';
 import 'package:aquaculture_pond_log/domain/model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -167,5 +168,41 @@ void main() {
     );
     expect(again.book.crops.single.name, 'Crop 1');
     expect(again.damagedData, isNull);
+  });
+
+  test('correcting a medicine after its name left the banned list keeps the '
+      'flag', () async {
+    final s = await storeWith({});
+    final c = await cropIn(s);
+    expect(await s.setBannedList(['Chloramphenicol'], 'test'), isNull);
+    LogEntry dose({String? supersedes, String reason = ''}) => LogEntry(
+      id: '',
+      cropId: c,
+      kind: EntryKind.medicine,
+      date: '2027-02-01',
+      recordedAt: '',
+      name: 'CAP 20',
+      activeIngredient: 'chloramphenicol',
+      qtyMilli: 1000,
+      unit: 'kg',
+      withdrawalDays: 7,
+      supersedes: supersedes,
+      reason: reason,
+    );
+    expect(await s.addEntry(dose()), isEmpty);
+    final first = s.book.entries.single;
+    expect(first.bannedAtEntry, ['Chloramphenicol']);
+    // The list is replaced without that name, then the dose is corrected.
+    expect(await s.setBannedList(['Nitrofurazone'], 'newer list'), isNull);
+    expect(
+      await s.addEntry(dose(supersedes: first.id, reason: 'quantity')),
+      isEmpty,
+    );
+    final fixed = s.book.entries.last;
+    expect(fixed.bannedAtEntry, ['Chloramphenicol']);
+    final crop = s.book.cropById(c)!.withPlannedHarvest('2027-06-01');
+    final h = HarvestCheck.of(crop, s.book, '2027-02-10');
+    expect(h.findings, contains(Finding.bannedRecorded));
+    expect(h.blocking, isTrue);
   });
 }

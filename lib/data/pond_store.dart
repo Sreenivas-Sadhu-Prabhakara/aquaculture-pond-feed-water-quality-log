@@ -212,8 +212,18 @@ class PondStore extends ChangeNotifier {
           : '',
       withdrawalDays: draft.withdrawalDays,
       prescribedBy: draft.prescribedBy.trim(),
+      // A correction keeps the banned names its original matched when it was
+      // saved, if it still names that substance: editing the list and then
+      // correcting the entry must not make a past use read clean.
       bannedAtEntry: med
-          ? bannedMatches(draft.name, draft.activeIngredient, _book.bannedList)
+          ? bannedMatches(
+              draft.name,
+              draft.activeIngredient,
+              {
+                ..._book.bannedList,
+                ...?_book.entryById(draft.supersedes ?? '')?.bannedAtEntry,
+              }.toList(),
+            )
           : const <String>[],
     );
   }

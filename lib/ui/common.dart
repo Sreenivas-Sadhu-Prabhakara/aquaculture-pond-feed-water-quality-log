@@ -67,7 +67,10 @@ class Notice extends StatelessWidget {
 /// The tone of a harvest check's headline.
 Tone toneOf(HarvestCheck c) {
   if (c.blocking) return Tone.bad;
-  if (c.findings.contains(Finding.clearOfRecorded)) return Tone.ok;
+  if (c.findings.contains(Finding.clearOfRecorded) &&
+      !c.findings.contains(Finding.bannedLookAlike)) {
+    return Tone.ok;
+  }
   return Tone.warn;
 }
 

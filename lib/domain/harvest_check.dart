@@ -236,6 +236,12 @@ class HarvestCheck {
     if (findings.contains(Finding.withdrawalUnknown)) {
       return 'Cannot check: a withdrawal period was not entered';
     }
+    // A near-miss of a banned name is most likely that substance mistyped:
+    // it must never sit under a "clear" headline.
+    if (findings.contains(Finding.bannedLookAlike)) {
+      return 'Check first: a medicine is spelt like a substance on your '
+          'banned list';
+    }
     if (findings.contains(Finding.noPlan)) {
       return 'No planned harvest date set';
     }
